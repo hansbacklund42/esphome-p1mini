@@ -9,7 +9,7 @@
 # 5 - TX            GPIO1
 # 6 - GND           GND
 # 
-#     LEN           GPIO08
+#     LED           GPIO08
 #
 # Also a 3.3 kohm resistor between 3.3V and GPIO1 (anything in the range 1 - 4 kohm is probably fine) since the internal
 # pullup resistor in this chip does not seem to be effective at the data rates used by the serial communication.
@@ -71,7 +71,7 @@ switch:
   - platform: gpio
     id: status_led
     pin:
-      number: D4
+      number: GPIO08
       inverted: true
 
 uart:
