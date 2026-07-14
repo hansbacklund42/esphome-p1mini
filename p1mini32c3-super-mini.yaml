@@ -6,12 +6,12 @@
 # 2 - RTS           GPIO0
 # 3 - Data GND      GND
 # 4 - N/C
-# 5 - TX            GPIO1
+# 5 - TX            GPI20 (TX GPIO 21, RX = GPIO 20)
 # 6 - GND           GND
 # 
 #     LED           GPIO08
 #
-# Also a 3.3 kohm resistor between 3.3V and GPIO1 (anything in the range 1 - 4 kohm is probably fine) since the internal
+# Also a 3.3 kohm resistor between 3.3V and GPI20 (anything in the range 1 - 4 kohm is probably fine) since the internal
 # pullup resistor in this chip does not seem to be effective at the data rates used by the serial communication.
 #
 # The module has a single color LED on GPIO08 which provides some basic feedback (like D1 Mini)
@@ -77,11 +77,11 @@ switch:
 uart:
   - id: my_uart_1
     tx_pin:
-      number: GPIO3
+      number: GPI21
       inverted: true
       mode: OUTPUT_OPEN_DRAIN
     rx_pin:
-      number: GPIO1
+      number: GPI20
       inverted: true         # Set to false if inverting in hardware
       mode: INPUT_PULLUP     # Set to INPUT if inverting in hardware
     baud_rate: 115200
